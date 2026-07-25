@@ -64,8 +64,10 @@ int main() {
         else if (operation == "min") {
             if (!minimums.empty())
                 cout << minimums.top() << endl;
+                printf("");
         }
     }
 
     return 0;
+    
 }
