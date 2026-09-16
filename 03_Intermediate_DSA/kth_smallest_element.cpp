@@ -6,9 +6,8 @@ unsorted array.
 
 Example:
 Input:
-6
+6 3
 7 10 4 3 20 15
-3
 
 Output:
 7
@@ -23,7 +22,7 @@ using namespace std;
 
 int main() {
     int n, k;
-    cin >> n;
+    cin >> n >> k;
 
     priority_queue<int> heap;
 
@@ -33,13 +32,11 @@ int main() {
 
         heap.push(x);
 
-        if (heap.size() > k)
+        if ((int)heap.size() > k)
             heap.pop();
     }
 
-    cin >> k;
+    cout << heap.top() << endl;
 
-    // Re-read approach isn't possible after input,
-    // so this implementation expects K before array below.
     return 0;
 }
