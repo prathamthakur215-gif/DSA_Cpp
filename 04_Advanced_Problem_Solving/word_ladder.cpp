@@ -1,12 +1,13 @@
 /*
 Problem: Word Ladder
 
-Given beginWord, endWord and a dictionary,
-find the length of the shortest transformation
-sequence.
+Given a begin word, an end word, and a dictionary,
+find the length of the shortest transformation sequence.
 
-Only one character may change at a time and
-every transformed word must exist in the dictionary.
+Rules:
+- Only one character can be changed at a time.
+- Every transformed word must exist in the dictionary.
+- Each intermediate word must have the same length.
 
 Example:
 Input:
@@ -17,7 +18,7 @@ hot dot dog lot log cog
 Output:
 5
 
-Sequence:
+Explanation:
 hit -> hot -> dot -> dog -> cog
 
 Time Complexity: O(N * L * 26)
@@ -25,13 +26,18 @@ Space Complexity: O(N)
 */
 
 #include <iostream>
+#include <string>
 #include <queue>
 #include <unordered_set>
-#include <string>
+#include <utility>
+
 using namespace std;
 
 int main() {
-    string beginWord, endWord;
+
+    string beginWord;
+    string endWord;
+
     cin >> beginWord >> endWord;
 
     int n;
@@ -39,47 +45,70 @@ int main() {
 
     unordered_set<string> dictionary;
 
-    while (n--) {
+    for (int i = 0; i < n; i++) {
+
         string word;
         cin >> word;
+
         dictionary.insert(word);
     }
 
-    if (!dictionary.count(endWord)) {
+    // End word must exist in dictionary
+    if (dictionary.find(endWord) == dictionary.end()) {
+
         cout << 0 << endl;
         return 0;
     }
 
-    queue<pair<string,int>> q;
+    queue<pair<string, int> > q;
 
-    q.push({beginWord, 1});
+    q.push(make_pair(beginWord, 1));
+
+    // Prevent beginWord from being visited again
     dictionary.erase(beginWord);
 
     while (!q.empty()) {
-        auto [word, steps] = q.front();
+
+        pair<string, int> current = q.front();
         q.pop();
 
+        string word = current.first;
+        int steps = current.second;
+
         if (word == endWord) {
+
             cout << steps << endl;
             return 0;
         }
 
-        for (int i = 0; i < word.size(); i++) {
-            char original = word[i];
+        for (int i = 0; i < (int)word.length(); i++) {
+
+            char originalCharacter = word[i];
 
             for (char ch = 'a'; ch <= 'z'; ch++) {
+
+                if (ch == originalCharacter)
+                    continue;
+
                 word[i] = ch;
 
-                if (dictionary.count(word)) {
+                if (dictionary.find(word) != dictionary.end()) {
+
+                    q.push(
+                        make_pair(word, steps + 1)
+                    );
+
+                    // Mark as visited
                     dictionary.erase(word);
-                    q.push({word, steps + 1});
                 }
             }
 
-            word[i] = original;
+            // Restore original character
+            word[i] = originalCharacter;
         }
     }
 
+    // No transformation sequence exists
     cout << 0 << endl;
 
     return 0;
