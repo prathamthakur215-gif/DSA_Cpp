@@ -1,9 +1,8 @@
 /*
 Problem: Activity Selection
 
-Given start and finish times of activities,
-select the maximum number of non-overlapping
-activities.
+Select the maximum number of non-overlapping activities
+given their start and finish times.
 
 Example:
 Input:
@@ -27,27 +26,38 @@ Space Complexity: O(N)
 #include <algorithm>
 using namespace std;
 
+bool compareActivities(const pair<int, int>& a,
+                       const pair<int, int>& b) {
+    return a.second < b.second;
+}
+
 int main() {
     int n;
     cin >> n;
 
-    vector<pair<int,int>> activities(n);
+    vector<pair<int, int> > activities(n);
 
-    for (auto &activity : activities)
-        cin >> activity.first >> activity.second;
+    for (int i = 0; i < n; i++) {
+        cin >> activities[i].first
+            >> activities[i].second;
+    }
 
-    sort(activities.begin(), activities.end(),
-         [](auto a, auto b) {
-             return a.second < b.second;
-         });
+    if (n == 0) {
+        cout << 0 << endl;
+        return 0;
+    }
 
-    int count = 0;
-    int lastFinish = -1;
+    sort(activities.begin(),
+         activities.end(),
+         compareActivities);
 
-    for (auto [start, finish] : activities) {
-        if (start >= lastFinish) {
+    int count = 1;
+    int lastFinish = activities[0].second;
+
+    for (int i = 1; i < n; i++) {
+        if (activities[i].first >= lastFinish) {
             count++;
-            lastFinish = finish;
+            lastFinish = activities[i].second;
         }
     }
 
